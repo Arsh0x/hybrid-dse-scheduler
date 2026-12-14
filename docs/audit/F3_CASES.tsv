@@ -1,5 +1,5 @@
 case_id	study	reproduction_repository	status	original_paper_url	claim_locator	claim_paraphrase	endpoint	unit	denominator_or_budget	comparison	original_artifact_version	evidence_locator	verdict	reason	reviewer	date
-C01	DARWIN	https://github.com/fuzz-evaluator/DARWIN-eval	pending	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+C01	DARWIN	https://github.com/fuzz-evaluator/DARWIN-eval	reviewed	https://www.ndss-symposium.org/wp-content/uploads/2023/02/ndss2023_s159_paper.pdf	Abstract p. 1, first quantitative comparison	DARWIN fastest for 15 of 21 observed MAGMA bugs	Expected time to reach each bug	Bug	21 observed bugs, 5 hours per target, 3 repetitions	DARWIN vs MOPT and AFL	Unverified for Figure 7	MAGMA subsection p. 11 and Fig. 7 p. 12; F4_C01_DARWIN.md	partial	Per-bug estimates over three trials are shown. Original unrounded values and tie handling could not be verified.	ChatGPT (first pass)	2026-12-15
 C02	EcoFuzz	https://github.com/fuzz-evaluator/EcoFuzz-eval	pending	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
 C03	Firm-AFL	https://github.com/fuzz-evaluator/firmafl-eval	pending	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
 C04	FishFuzz	https://github.com/fuzz-evaluator/FishFuzz-eval	pending	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
