@@ -24,4 +24,4 @@ The [NDSS listing](https://www.ndss-symposium.org/ndss-paper/darwin-survival-of-
 
 The [later reproduction team's README](https://github.com/fuzz-evaluator/DARWIN-eval#conducted-experiments) describes a FuzzBench coverage comparison. That comparison cannot verify the MAGMA time statistic. A difference between the reproduction's scope and the selected claim is insufficient evidence of a discrepancy in the original paper.
 
-The original figure provides relevant evidence, supporting partial over unavailable. Record any subsequently identified source version and locator before changing this verdict. No numerical replication was performed. The remaining seven cases are pending. This case provides no evidence about recurrence of missing records in the project's pilot.
+The original figure provides relevant evidence, supporting partial over unavailable. Record any subsequently identified source version and locator before changing this verdict. No numerical replication was performed. The combined review appears in [F.5](F5_COMPARISON.md). This case provides no evidence about recurrence of missing records in the project's pilot.

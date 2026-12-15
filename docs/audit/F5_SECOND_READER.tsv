@@ -1,0 +1,9 @@
+case_id	study	reproduction_repository	status	original_paper_url	claim_locator	claim_paraphrase	endpoint	unit	denominator_or_budget	comparison	original_artifact_version	evidence_locator	verdict	reason	reviewer	date
+C01	DARWIN	https://github.com/fuzz-evaluator/DARWIN-eval	pending	https://www.ndss-symposium.org/wp-content/uploads/2023/02/ndss2023_s159_paper.pdf	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+C02	EcoFuzz	https://github.com/fuzz-evaluator/EcoFuzz-eval	pending	https://files.usenix.org/s3fs-public/cdn/sec20-yue.pdf	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+C03	Firm-AFL	https://github.com/fuzz-evaluator/firmafl-eval	pending	https://www.usenix.org/system/files/sec19-zheng_0.pdf	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+C04	FishFuzz	https://github.com/fuzz-evaluator/FishFuzz-eval	pending	https://www.usenix.org/system/files/usenixsecurity23-zheng.pdf	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+C05	FuzzJIT	https://github.com/fuzz-evaluator/fuzzjit-eval	pending	https://www.usenix.org/system/files/usenixsecurity23-wang-junjie.pdf	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+C06	MemLock	https://github.com/fuzz-evaluator/MemLock-Fuzz-eval	pending	https://scqin.github.io/papers/icse2020-memlock.pdf	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+C07	PolyFuzz	https://github.com/fuzz-evaluator/PolyFuzz-eval	pending	https://www.usenix.org/system/files/usenixsecurity23-li-wen.pdf	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
+C08	SoFi	https://github.com/fuzz-evaluator/SoFi-eval	pending	https://ink.library.smu.edu.sg/sis_research/6939/	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA	NA
