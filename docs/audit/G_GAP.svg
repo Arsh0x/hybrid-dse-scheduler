@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="540" viewBox="0 0 1080 540" role="img" aria-labelledby="title desc">
+<title id="title">Baseline AUROC gap by comparison rule</title>
+<desc id="desc">Forward minus reverse AUROC. The gap persists after first visits are removed. With only same-branch pairs it is much smaller and changes sign across omission checks.</desc>
+<rect width="1080" height="540" fill="#fcfdfc"/>
+<g font-family="DejaVu Sans, sans-serif">
+<text x="36" y="44" font-size="28" font-weight="700" text-anchor="start" fill="#183448">How the comparison rule changes the AUROC gap</text>
+<text x="36" y="78" font-size="18" font-weight="400" text-anchor="start" fill="#455e70">libpng to zlib minus zlib to libpng   /   Baseline scores for the recorded decision flag</text>
+<text x="36" y="125" font-size="16" font-weight="700" text-anchor="start" fill="#183448">Test records and weighting</text>
+<text x="1040" y="125" font-size="16" font-weight="700" text-anchor="end" fill="#183448">Gap</text>
+<line x1="362.5" y1="144" x2="362.5" y2="419" stroke="#d8e2e6" stroke-width="1"/>
+<text x="362.5" y="125" font-size="15" font-weight="400" text-anchor="middle" fill="#486170">-0.05</text>
+<line x1="480" y1="144" x2="480" y2="419" stroke="#6c7e86" stroke-width="2"/>
+<text x="480" y="125" font-size="15" font-weight="400" text-anchor="middle" fill="#486170">0</text>
+<line x1="597.5" y1="144" x2="597.5" y2="419" stroke="#d8e2e6" stroke-width="1"/>
+<text x="597.5" y="125" font-size="15" font-weight="400" text-anchor="middle" fill="#486170">+0.05</text>
+<line x1="715.0" y1="144" x2="715.0" y2="419" stroke="#d8e2e6" stroke-width="1"/>
+<text x="715.0" y="125" font-size="15" font-weight="400" text-anchor="middle" fill="#486170">+0.10</text>
+<line x1="832.5" y1="144" x2="832.5" y2="419" stroke="#d8e2e6" stroke-width="1"/>
+<text x="832.5" y="125" font-size="15" font-weight="400" text-anchor="middle" fill="#486170">+0.15</text>
+<line x1="950.0" y1="144" x2="950.0" y2="419" stroke="#d8e2e6" stroke-width="1"/>
+<text x="950.0" y="125" font-size="15" font-weight="400" text-anchor="middle" fill="#486170">+0.20</text>
+<text x="36" y="176" font-size="18" font-weight="400" text-anchor="start" fill="#183448">All records</text>
+<line x1="744.2975675" y1="170" x2="877.7621515000001" y2="170" stroke="#006d67" stroke-width="3"/>
+<line x1="744.2975675" y1="163" x2="744.2975675" y2="177" stroke="#006d67" stroke-width="2"/>
+<line x1="877.7621515000001" y1="163" x2="877.7621515000001" y2="177" stroke="#006d67" stroke-width="2"/>
+<circle cx="816.6451374999999" cy="170" r="7.5" stroke="#fcfdfc" stroke-width="2" fill="#006d67"/>
+<text x="1040" y="176" font-size="18" font-weight="700" text-anchor="end" fill="#006d67">+0.143</text>
+<text x="36" y="231" font-size="18" font-weight="400" text-anchor="start" fill="#183448">Repeat records only</text>
+<line x1="701.696885" y1="225" x2="854.4925925" y2="225" stroke="#006d67" stroke-width="3"/>
+<line x1="701.696885" y1="218" x2="701.696885" y2="232" stroke="#006d67" stroke-width="2"/>
+<line x1="854.4925925" y1="218" x2="854.4925925" y2="232" stroke="#006d67" stroke-width="2"/>
+<circle cx="782.7702400000001" cy="225" r="7.5" stroke="#fcfdfc" stroke-width="2" fill="#006d67"/>
+<text x="1040" y="231" font-size="18" font-weight="700" text-anchor="end" fill="#006d67">+0.129</text>
+<text x="36" y="286" font-size="18" font-weight="400" text-anchor="start" fill="#183448">Different IDs, repeats</text>
+<line x1="706.8190155" y1="280" x2="859.176354" y2="280" stroke="#006d67" stroke-width="3"/>
+<line x1="706.8190155" y1="273" x2="706.8190155" y2="287" stroke="#006d67" stroke-width="2"/>
+<line x1="859.176354" y1="273" x2="859.176354" y2="287" stroke="#006d67" stroke-width="2"/>
+<circle cx="788.2679475" cy="280" r="7.5" stroke="#fcfdfc" stroke-width="2" fill="#006d67"/>
+<text x="1040" y="286" font-size="18" font-weight="700" text-anchor="end" fill="#006d67">+0.131</text>
+<text x="36" y="341" font-size="18" font-weight="400" text-anchor="start" fill="#183448">Same ID, equal pairs</text>
+<line x1="453.553476" y1="335" x2="658.637976" y2="335" stroke="#a14322" stroke-width="3"/>
+<line x1="453.553476" y1="328" x2="453.553476" y2="342" stroke="#a14322" stroke-width="2"/>
+<line x1="658.637976" y1="328" x2="658.637976" y2="342" stroke="#a14322" stroke-width="2"/>
+<circle cx="534.583215" cy="335" r="7.5" stroke="#fcfdfc" stroke-width="2" fill="#a14322"/>
+<text x="1040" y="341" font-size="18" font-weight="700" text-anchor="end" fill="#a14322">+0.023</text>
+<text x="36" y="396" font-size="18" font-weight="400" text-anchor="start" fill="#183448">Same ID, equal IDs</text>
+<line x1="381.5087505" y1="390" x2="540.763057" y2="390" stroke="#a14322" stroke-width="3"/>
+<line x1="381.5087505" y1="383" x2="381.5087505" y2="397" stroke="#a14322" stroke-width="2"/>
+<line x1="540.763057" y1="383" x2="540.763057" y2="397" stroke="#a14322" stroke-width="2"/>
+<circle cx="454.405257" cy="390" r="7.5" stroke="#fcfdfc" stroke-width="2" fill="#a14322"/>
+<text x="1040" y="396" font-size="18" font-weight="700" text-anchor="end" fill="#a14322">-0.011</text>
+<line x1="36" y1="437" x2="1042" y2="437" stroke="#b8c8cd" stroke-width="1"/>
+<text x="36" y="466" font-size="16" font-weight="400" text-anchor="start" fill="#385467">Dots show the mean gap across five matched scores per direction. Lines span the 25 ways to drop</text>
+<text x="36" y="489" font-size="16" font-weight="400" text-anchor="start" fill="#385467">one score per direction. These ranges describe sensitivity to omissions.</text>
+<text x="36" y="518" font-size="15" font-weight="400" text-anchor="start" fill="#385467">For both same-ID comparisons, only repeat records from IDs with both flags are eligible.</text>
+</g></svg>
