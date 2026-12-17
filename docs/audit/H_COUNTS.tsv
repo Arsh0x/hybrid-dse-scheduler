@@ -1,0 +1,11 @@
+program	run	rows	distinct_candidate_ids	id_decreases	mismatched_vectors	first_visits	unflagged_first	distinct_vectors	mixed_vectors	mixed_rows	min_errors	constraint_fp	constraint_fn
+libpng	1	1520	263	25	0	173	0	1302	50	128	51	159	24
+libpng	2	2433	467	28	0	252	0	2238	66	146	66	192	28
+libpng	3	1930	400	18	0	269	0	1772	38	81	38	71	17
+libpng	4	923	216	17	0	171	0	765	48	114	48	22	16
+libpng	5	2663	307	25	0	227	0	2404	97	214	98	209	23
+zlib	1	382	21	31	0	41	0	333	9	24	10	0	28
+zlib	2	434	22	34	0	41	0	383	11	30	13	0	28
+zlib	3	507	24	38	0	39	0	446	22	57	24	0	33
+zlib	4	431	21	35	0	42	0	377	12	33	13	0	31
+zlib	5	402	22	33	0	40	0	359	9	24	10	1	28

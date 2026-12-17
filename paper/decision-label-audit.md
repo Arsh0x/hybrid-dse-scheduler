@@ -2,11 +2,11 @@
 
 ### A reproducibility audit of a hybrid fuzzing archive
 
-Research draft for supervisor review · Phase G · 16 December 2026
+Research draft for supervisor review · Phase H · 17 December 2026
 
 ## Abstract
 
-A reproducible model score can answer a different question from the one specified in a study. We audited 11,625 records from five runs each of libpng and zlib. The project sought new coverage per CPU second of dynamic symbolic execution (DSE), while the recorded outcome was a decision flag. We recovered the original means and population standard deviations for eight feature families at three decimals. The baseline mean AUROC was 0.937 from libpng to zlib and 0.793 in reverse. All 1,295 first retained observations of a branch ID within a run were flagged. Among repeat records the directional difference was 0.129 across all pairs, 0.023 within the same ID and −0.011 when each eligible ID contributed equally to the within-ID estimate. The two within-ID contrasts changed sign across run omissions. These exploratory results show that the interpretation depends on which records are compared. The archive lacks attributable coverage changes and total DSE CPU time.
+A reproducible model score can answer a different question from the one specified in a study. We audited 11,625 records from five runs each of libpng and zlib. The project sought new coverage per CPU second of dynamic symbolic execution (DSE), while the recorded outcome was a decision flag. We recovered the original means and population standard deviations for eight feature families at three decimals. The baseline mean AUROC was 0.937 from libpng to zlib and 0.793 in reverse. The recorded path length equalled the candidate ID on all 11,625 rows. Ranking by fewer previous visits alone gave mean AUROCs of 0.916 on zlib and 0.787 on libpng. All 1,295 first retained observations of a branch ID within a run were flagged. Among repeat records the directional difference was 0.129 across all pairs, 0.023 within the same ID and −0.011 when each eligible ID contributed equally to the within-ID estimate. The two within-ID contrasts changed sign across run omissions. These exploratory results show that the interpretation depends on which records are compared. The archive lacks attributable coverage changes and total DSE CPU time.
 
 ## 1. Motivation
 
@@ -32,6 +32,8 @@ We defined incomplete solver records as rows with both result and elapsed-time f
 In the exploratory extension we held each fitted baseline fixed while changing how its test records contributed to AUROC. We defined a first record within each run and branch ID by timestamp. For repeats, we compared all positive-negative pairs, pairs with different IDs and pairs with the same ID. Same-ID comparisons require both flag values among repeats. We either weighted each eligible pair equally or calculated a separate AUROC per eligible ID and averaged these values equally within a run. All estimates average runs equally.
 
 We checked sensitivity by dropping one matched score independently in each direction in all 25 ways. We also examined all four training and test program combinations with unequal repetition numbers, averaging 20 scores per cell to keep the design balanced and exclude evaluation on the training run. No new data were collected.
+
+We subsequently checked whether the two baseline inputs could be reconstructed from event metadata. We substituted candidate ID for path length and the number of earlier retained visits per run and branch for hit count. We repeated the baseline analysis, fitted each input separately and evaluated two fixed rankings and a shallow classification tree. These checks were chosen after inspecting the archive. The [Phase H report](../docs/audit/PHASE_H.md) specifies the controls and split rules.
 
 ## 3. Results
 
@@ -90,7 +92,13 @@ The middle 50% of path lengths among repeated zlib records ranged from 11 to 17 
 
 In the separate [balanced comparison](../docs/audit/G_CONTRASTS.tsv) using unequal repetition numbers, scores were higher on zlib test rows for either training program. The difference between the two cross-program means was 0.14328. The average difference when changing the test program from libpng to zlib was +0.13172. The average difference when switching the training program from zlib to libpng was +0.01156. Their sum recovers the cross-program difference algebraically. The programs differ in sample sizes, features and potentially the recording process, so this comparison cannot identify a causal mechanism.
 
-### 3.5 Scope of the evidence
+### 3.5 Predictor identity and fixed rankings
+
+Both reconstructed columns matched on every row. Substitution reproduced all 500 cross-program Phase G statistics at the precision reported. Candidate IDs decreased 284 times within timestamp-ordered runs. Thus candidate ID is neither a unique observation key nor a global clock. Within runs, 362 distinct input pairs occurred with both decision values. Even a separate deterministic rule for each run using only these two inputs would misclassify at least 371 rows. The exact source of the decision remains unresolved.
+
+Ranking fewer previous visits higher gave all-row mean AUROCs of 0.9161 on zlib and 0.7869 on libpng, matching the single-input hit-count model. The two-input model improved on the fixed rule by 0.0205 and 0.0065 respectively. On repeat pairs within the same branch ID, the corresponding differences were +0.0097 and −0.0093. With equal weight per eligible ID, the directional gap was −0.0109 for the two-input logistic model and +0.2065 for a depth-limited tree. These contrasts depend on both the model and the unit of comparison.
+
+### 3.6 Scope of the evidence
 
 For a given recorded decision score, several incompatible coverage histories are possible. For example, assigning zero new edges after every action or assigning one new edge to one action would leave the observed AUROC unchanged. These are hypothetical completions. The archive supplies no way to select between them. Even identifying the 186 missing solver outcomes would leave both attributable coverage and total CPU time undetermined.
 
@@ -102,7 +110,7 @@ A single first pass classified four comparisons as aligned at the published-summ
 
 ## 5. Limitations and implications
 
-Two programs, one compiler setting and five runs per program support a within-archive comparison. Switching direction changes the training sample and the test population together. The within-program reference runs may share branch IDs with the training runs. The observed hit-count pattern cannot establish when the label was generated or prove leakage. Run pairing cannot remove shared provenance. Predictor timing, event linkage and the source of incomplete records are unresolved. No inference here concerns population prevalence, causal policy effects or the presence of a software defect. The external review is exploratory and unblinded.
+Two programs, one compiler setting and five runs per program support a within-archive comparison. Switching direction changes the training sample and the test population together. The within-program reference runs may share branch IDs with the training runs. The equality of candidate ID and path length prevents this archive from separating these interpretations of the same numeric input. The observed hit-count pattern cannot establish when the label was generated or prove leakage. Run pairing cannot remove shared provenance. Predictor timing, event linkage and the source of incomplete records are unresolved. No inference here concerns population prevalence, causal policy effects or the presence of a software defect. The external review is exploratory and unblinded.
 
 A useful reporting practice is to put four items beside each headline number. Identify the actual response, the unit being averaged, the reference denominator and the evidence from which the number was computed. In this archive that practice distinguishes successful numerical reproduction from the still-open efficiency question.
 
@@ -112,4 +120,4 @@ The original direction is reproducible for a recorded decision flag. Across all 
 
 ## Reproduction and disclosure
 
-The [evidence index](../docs/audit/F6_DECISION.md) documents the initial audit. The [Phase G report](../docs/audit/PHASE_G.md) links the additional data tables and two independent implementations of the ranking calculations. ChatGPT assisted with analysis, literature extraction and drafting. A human author should verify the source selections, document independent review and follow the intended venue's disclosure requirements. The historical summary is preserved.
+The [evidence index](../docs/audit/F6_DECISION.md) documents the initial audit. The [Phase G report](../docs/audit/PHASE_G.md) links the additional data tables and two independent implementations of the ranking calculations. The [counter replay](../docs/audit/PHASE_H.md) includes fixed rankings, a model sensitivity check and the limits of the source evidence. ChatGPT assisted with analysis, literature extraction and drafting. A human author should verify the source selections, document independent review and follow the intended venue's disclosure requirements. The historical summary is preserved.
