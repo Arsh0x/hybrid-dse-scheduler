@@ -2,11 +2,11 @@
 
 ### A reproducibility audit of a hybrid fuzzing archive
 
-Research draft for supervisor review · Phase H · 17 December 2026
+Research draft for supervisor review · Phase I · 18 December 2026
 
 ## Abstract
 
-A reproducible model score can answer a different question from the one specified in a study. We audited 11,625 records from five runs each of libpng and zlib. The project sought new coverage per CPU second of dynamic symbolic execution (DSE), while the recorded outcome was a decision flag. We recovered the original means and population standard deviations for eight feature families at three decimals. The baseline mean AUROC was 0.937 from libpng to zlib and 0.793 in reverse. The recorded path length equalled the candidate ID on all 11,625 rows. Ranking by fewer previous visits alone gave mean AUROCs of 0.916 on zlib and 0.787 on libpng. All 1,295 first retained observations of a branch ID within a run were flagged. Among repeat records the directional difference was 0.129 across all pairs, 0.023 within the same ID and −0.011 when each eligible ID contributed equally to the within-ID estimate. The two within-ID contrasts changed sign across run omissions. These exploratory results show that the interpretation depends on which records are compared. The archive lacks attributable coverage changes and total DSE CPU time.
+A reproducible model score can answer a different question from the one specified in a study. We audited 11,625 records from five runs each of libpng and zlib. The project sought new coverage per CPU second of dynamic symbolic execution (DSE), while the recorded outcome was a decision flag. We recovered the original means and population standard deviations for eight feature families at three decimals. The baseline mean AUROC was 0.937 from libpng to zlib and 0.793 in reverse. The recorded path length equalled the candidate ID on all 11,625 rows. Archived logging code advances separate branch and candidate counters, providing a mechanism for this equality. Ranking by fewer previous visits alone gave mean AUROCs of 0.916 on zlib and 0.787 on libpng. All 1,295 first retained observations of a branch ID within a run were flagged. Among repeat records the directional difference was 0.129 across all pairs, 0.023 within the same ID and −0.011 when each eligible ID contributed equally to the within-ID estimate. The two within-ID contrasts changed sign across run omissions. These exploratory results show that the interpretation depends on which records are compared. The archive lacks attributable coverage changes and total DSE CPU time.
 
 ## 1. Motivation
 
@@ -34,6 +34,8 @@ In the exploratory extension we held each fitted baseline fixed while changing h
 We checked sensitivity by dropping one matched score independently in each direction in all 25 ways. We also examined all four training and test program combinations with unequal repetition numbers, averaging 20 scores per cell to keep the design balanced and exclude evaluation on the training run. No new data were collected.
 
 We subsequently checked whether the two baseline inputs could be reconstructed from event metadata. We substituted candidate ID for path length and the number of earlier retained visits per run and branch for hit count. We repeated the baseline analysis, fitted each input separately and evaluated two fixed rankings and a shallow classification tree. These checks were chosen after inspecting the archive. The [Phase H report](../docs/audit/PHASE_H.md) specifies the controls and split rules.
+
+To trace the two fields, we inspected four archived logger snapshots, the extractor and the analysis script. We compared integer values in candidate logs after removing byte-identical file copies. We searched for exact matches to v3 using timestamp, recorded branch ID and candidate ID. We kept those files outside the model evaluation. The [provenance audit](../docs/audit/PHASE_I.md) lists the sources, checks and exclusions.
 
 ## 3. Results
 
@@ -98,7 +100,13 @@ Both reconstructed columns matched on every row. Substitution reproduced all 500
 
 Ranking fewer previous visits higher gave all-row mean AUROCs of 0.9161 on zlib and 0.7869 on libpng, matching the single-input hit-count model. The two-input model improved on the fixed rule by 0.0205 and 0.0065 respectively. On repeat pairs within the same branch ID, the corresponding differences were +0.0097 and −0.0093. With equal weight per eligible ID, the directional gap was −0.0109 for the two-input logistic model and +0.2065 for a depth-limited tree. These contrasts depend on both the model and the unit of comparison.
 
-### 3.6 Scope of the evidence
+### 3.6 What the path-length field records
+
+The archived logger passes a running branch-decision counter as path length. A separate candidate counter advances inside the logging routine. Starting at zero, the two values coincide when both advance once per event. The archived extractor reads each column by its own name. This explains how a predictor described as structural can encode the same values as an event counter.
+
+Five distinct candidate files contained 91,780 rows with both fields. All pairs agreed. Two earlier files lacked path length, and we counted one exact file duplicate only once. None of the five files shared an exact event key with v3. We therefore have evidence of equality in earlier candidate logs and a compatible mechanism in the archived source. The executable and raw records used for v3 remain unverified.
+
+### 3.7 Scope of the evidence
 
 For a given recorded decision score, several incompatible coverage histories are possible. For example, assigning zero new edges after every action or assigning one new edge to one action would leave the observed AUROC unchanged. These are hypothetical completions. The archive supplies no way to select between them. Even identifying the 186 missing solver outcomes would leave both attributable coverage and total CPU time undetermined.
 
@@ -116,7 +124,7 @@ A useful reporting practice is to put four items beside each headline number. Id
 
 ## 6. Conclusion
 
-The original direction is reproducible for a recorded decision flag. Across all records, every one-to-one assignment gave a higher mean baseline AUROC on zlib. Among revisits to the same branch ID, the small directional contrast depends on weighting and the runs retained. A claim about ranking all records cannot be extended directly to ranking observations within a branch. New edges per DSE CPU second remain unmeasured. The contribution is a traceable case study of the difference between the stated outcome and the outcome available for analysis.
+The original direction is reproducible for a recorded decision flag. Across all records, every one-to-one assignment gave a higher mean baseline AUROC on zlib. Among revisits to the same branch ID, the small directional contrast depends on weighting and the runs retained. A claim about ranking all records cannot be extended directly to ranking observations within a branch. The archived path-length field cannot isolate a contribution from path depth independent of the candidate counter. New edges per DSE CPU second remain unmeasured. The contribution is a traceable case study of the difference between the stated outcome and the outcome available for analysis.
 
 ## Reproduction and disclosure
 

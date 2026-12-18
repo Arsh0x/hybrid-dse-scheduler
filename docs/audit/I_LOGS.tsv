@@ -1,0 +1,9 @@
+path	sha256	status	rows	equal	v3_key_hits
+baseline/qsym/milestone_04c_candidate_logging/candidates.csv	6afe9847291d83d8e285ae72582dc241e6e8d572771b46953d78b65b586b98b0	no_path_length	-	-	-
+baseline/qsym/milestone_04d_features/candidates.csv	da28a7311c09a5b8da160a19e2bbe0509e8e2805d332a5699e92abe386b8b451	no_path_length	-	-	-
+baseline/qsym/milestone_5a_spike/candidates.csv	49709807b5ed5710ace392405325220b84f791e008623b80ce56ba48f33fee12	counted	344	344	0
+baseline/runs/6c-10min/libpng/gcc-O2/rep-1/candidates.csv	09bb025f022d78de3028fe70644ab63d9786d82253522cb526b126ce3aa21d22	counted	9996	9996	0
+baseline/runs/6c-10min/zlib/gcc-O2/rep-1/candidates.csv	596266a738cabda2fab4c1e37a68e8be7641b89b7136c601c5339a2dc3dd90b5	counted	1875	1875	0
+baseline/runs/6h-overnight/dataset/candidates.csv	c581ae6fa15bd374ade547c8eeb9318245cfcdec42ea209dd6a62d265d5a5c5b	counted	54287	54287	0
+baseline/runs/6h-overnight/libpng/gcc-O2/rep-1/logs/candidates.csv	c581ae6fa15bd374ade547c8eeb9318245cfcdec42ea209dd6a62d265d5a5c5b	duplicate	-	-	-
+baseline/runs/6h-overnight/zlib/gcc-O2/rep-1/logs/candidates.csv	a0fb4033f62d16a4633e82600e024003fbca5a5ab9294d06c49e8850f4246d66	counted	25278	25278	0

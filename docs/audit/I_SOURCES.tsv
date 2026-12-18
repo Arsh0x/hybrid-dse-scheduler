@@ -1,0 +1,7 @@
+path	sha256	last_change	date
+baseline/qsym/solver.cpp.latest	5f14f544d8d3ca82d9be2474300c0bf82d09cff076714d59d082528df8696560	9ee21bf	2026-10-10
+scripts/extract_dataset.py	bafd860e47a2bb2225272e8d10c2d800b5ebe4d3930ea63950933b1347de77cf	cd9c7ab	2026-10-08
+baseline/runs/6c-v3/per_rep.py	a429177081d5c18b2fdb3d772fd616a4f56d67740aa46d8b1b9732fdb0230f95	9ee21bf	2026-10-10
+baseline/qsym/milestone_5a_spike/solver.cpp.patched	9d430dedbf7f4f986c463f137aca5212f51012fe742009f2324d08821ea2a6dc	d16c292	2026-09-29
+baseline/qsym/milestone_5g_instruction_mix/solver.cpp.patched	0c7b1f6e33ba16d8a66ebd73e18cb01a486b005e1e0e78ac4df98051e9a32d71	8903fd1	2026-10-03
+baseline/qsym/solver.cpp.fix	6f96e13bb74d59ecf9d461d5565dd352ffff3b101bd65b15c6f51086aea59c2b	4b722ae	2026-10-09
